@@ -2,7 +2,10 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer, WebSocket } = require('ws');
 
 const PORT = process.env.PORT || 8080;
+const THREE_DIR = path.join(__dirname, 'node_modules', 'three');
 const FILES = {
+  '/three/three.module.js': [path.relative(__dirname, path.join(THREE_DIR, 'build/three.module.js')), 'text/javascript'],
+  '/three/VRButton.js': [path.relative(__dirname, path.join(THREE_DIR, 'examples/jsm/webxr/VRButton.js')), 'text/javascript'],
   '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
   '/icon-192.png': ['icon-192.png', 'image/png'],
   '/icon-512.png': ['icon-512.png', 'image/png'],

@@ -2,5 +2,5 @@
   "name": "dust-valley",
   "private": true,
   "scripts": { "start": "node server.js" },
-  "dependencies": { "ws": "8.18.0" }
+  "dependencies": { "three": "0.160.0", "ws": "8.18.0" }
 }

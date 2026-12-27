@@ -6,15 +6,21 @@
 <title>Dust Valley</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <style>
-  body { margin:0; overflow:hidden; font-family:system-ui,sans-serif; }
+  body { margin:0; overflow:hidden; background:#1f241c; font-family:system-ui,sans-serif; }
   #hud { position:fixed; left:16px; top:12px; color:#fff; font-size:18px; font-weight:700; text-shadow:0 1px 3px #000; }
   #help { position:fixed; left:16px; bottom:70px; color:#fff; text-shadow:0 1px 3px #000; }
   #aim { position:fixed; left:50%; top:50%; translate:-50% -50%; color:#fff; font-size:24px; pointer-events:none; }
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/three/three.module.js","three/addons/webxr/VRButton.js":"/three/VRButton.js"}}</script>
+<script>
+  // Show problems on the page, since a headset has no error console
+  function problem(text) { document.getElementById('hud').textContent = 'Problem: ' + text; }
+  addEventListener('error', e => problem(e.message || 'a game file did not load. Reload the page.'), true);
+  addEventListener('unhandledrejection', e => problem(String(e.reason)));
+</script>
 </head>
 <body>
-<div id="hud">Connecting…</div>
+<div id="hud">Loading the game…</div>
 <div id="aim">+</div>
 <div id="help">Desktop: WASD move, click or Space shoot, R reload, H medkit, X menu.<br>VR: sticks move and turn, right trigger shoots, right grip reloads, left trigger medkit, X menu.</div>
 <script type="module">
